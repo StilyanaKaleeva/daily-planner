@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Planner</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Mali:wght@500;600;700&family=Nunito:wght@700;800&display=swap"
+          rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+
+<div id="notification" class="notification" role="status" aria-live="polite"></div>
+
+<header class="main-header">
+    <h1 class="main-title">Daily Planner</h1>
+</header>
+
+<main class="app-container">
+    <img src="assets/img/meerkat1.png" alt="" aria-hidden="true" class="decoration custom-pet pet-top-left">
+    <img src="assets/img/meerkat3.png" alt="" aria-hidden="true" class="decoration custom-pet pet-top-right">
+    <img src="assets/img/meerkat2.png" alt="" aria-hidden="true" class="decoration custom-pet pet-bottom-left">
+
+    <section class="floating-widget left-widget" aria-labelledby="weekTitle">
+        <div class="timeline-header">
+            <button type="button" id="prevWeekBtn" class="nav-arrow" aria-label="Previous week">&lt;</button>
+            <h2 id="weekTitle" class="week-title-clear">This Week</h2>
+            <button type="button" id="nextWeekBtn" class="nav-arrow" aria-label="Next week">&gt;</button>
+        </div>
+        <button type="button" id="backToTodayBtn" class="back-today-btn hidden-initially">🔙 Back to Today</button>
+
+        <ul id="weeklyTimeline" class="timeline-list">
+        </ul>
+    </section>
+
+    <div class="right-widgets-container">
+
+        <section class="floating-widget mood-widget" aria-labelledby="moodTitle">
+            <h2 id="moodTitle">Mood</h2>
+            <div id="moodContainer" class="mood-emojis">
+            </div>
+
+            <button type="button" id="addEmojiBtn" class="add-emoji-btn">+ Add Emoji</button>
+            <div id="emojiInputContainer" class="is-hidden emoji-container-spaced">
+                <input type="text" id="newEmojiInput" class="edit-input emoji-input-field" placeholder="Type emoji..."
+                       maxlength="2" aria-label="Type one emoji"/>
+            </div>
+        </section>
+
+        <section class="floating-widget habit-widget" aria-labelledby="habitTitle">
+            <h2 id="habitTitle">Habits Tracker</h2>
+            <ul id="habitList" class="habit-list">
+            </ul>
+            <div class="input-group habit-input-group">
+                <input type="text" id="newHabitInput" class="edit-input habit-input-field" placeholder="Add habit..."
+                       aria-label="New habit name"/>
+                <button type="button" id="addHabitBtn" class="edit-btn">Add</button>
+            </div>
+        </section>
+
+    </div>
+
+    <div class="planner-layout">
+        <section class="left-column planner-box todo-box" aria-labelledby="todoTitle">
+            <h2 id="todoTitle">To do list</h2>
+
+            <div class="input-group">
+                <input type="text" id="taskInput" placeholder="Enter new task..." aria-label="New task description"/>
+                <button type="button" id="addTaskButton">Add Task</button>
+            </div>
+
+            <div id="loadingSpinner" class="spinner hidden-initially">Adding task...</div>
+
+            <h3 class="list-title">Upcoming</h3>
+            <ul id="pendingTaskList"></ul>
+            <p class="task-count-text">Remaining: <span id="pendingCount">0</span></p>
+
+            <hr class="task-divider">
+
+            <h3 class="list-title">Completed</h3>
+            <ul id="completedTaskList"></ul>
+            <p class="task-count-text">Finished: <span id="completedCount">0</span></p>
+        </section>
+
+        <div class="right-column">
+            <section class="planner-box notes-box" aria-labelledby="notesTitle">
+                <h2 id="notesTitle">Notes</h2>
+                <textarea id="notesInput" placeholder="Write your notes here..." aria-label="Daily notes"></textarea>
+            </section>
+
+            <section class="planner-box appointments-box" aria-labelledby="appointmentsTitle">
+                <h2 id="appointmentsTitle">Appointments</h2>
+
+                <div class="appointment-input-row">
+                    <input type="time" id="appointmentTime" class="app-time-input" aria-label="Appointment time">
+                    <input type="text" id="appointmentText" class="app-text-input"
+                           placeholder="Schedule appointment... (Press Enter to add)"
+                           aria-label="Appointment description">
+                </div>
+
+                <ul id="appointmentList" class="appointment-list">
+                </ul>
+            </section>
+
+            <section class="planner-box remember-box" aria-labelledby="rememberTitle">
+                <h2 id="rememberTitle">Remember</h2>
+                <textarea id="rememberInput" placeholder="Things to remember..."
+                          aria-label="Things to remember"></textarea>
+            </section>
+        </div>
+    </div>
+
+    <section class="bottom-row planner-box quote-box" aria-labelledby="quoteTitle">
+        <h2 id="quoteTitle">Quote of the Day</h2>
+        <div class="quote-content">
+            <p id="quoteText" class="quote-text-main">"Fetching inspiration..."</p>
+            <p id="quoteAuthor" class="quote-author-sub"></p>
+        </div>
+    </section>
+
+</main>
+
+<footer class="main-footer">
+    <p>Have a wonderful and productive week!</p>
+</footer>
+
+<dialog id="customModal" class="custom-modal" aria-labelledby="modalDeleteTitle">
+    <div class="modal-content">
+        <h3 id="modalDeleteTitle">Delete Recurring Item</h3>
+        <p>This is a recurring item. How would you like to remove it?</p>
+        <div class="modal-buttons">
+            <button type="button" id="modalBtnOnlyToday" class="edit-btn">Only Today</button>
+            <button type="button" id="modalBtnAll" class="remove-btn">All Days</button>
+            <button type="button" id="modalBtnCancel" class="edit-btn btn-cancel-alt">Cancel</button>
+        </div>
+    </div>
+</dialog>
+
+<dialog id="addHabitModal" class="custom-modal" aria-labelledby="modalHabitTitle">
+    <div class="modal-content">
+        <h3 id="modalHabitTitle">Repeat Habit</h3>
+        <p>How often would you like to repeat this habit?</p>
+        <div class="modal-buttons modal-buttons-grid">
+            <button type="button" id="modalBtnAddOnce" class="edit-btn">Only Today</button>
+            <button type="button" id="modalBtnAddWeek" class="edit-btn">This Week</button>
+            <button type="button" id="modalBtnAddEveryday" class="edit-btn">Everyday</button>
+        </div>
+        <button type="button" id="modalBtnCancelAdd" class="remove-btn btn-cancel-full">Cancel</button>
+    </div>
+</dialog>
+
+<dialog id="addTaskModal" class="custom-modal" aria-labelledby="modalTaskTitle">
+    <div class="modal-content">
+        <h3 id="modalTaskTitle">Repeat Task</h3>
+        <p>How often would you like to repeat this task?</p>
+        <div class="modal-buttons modal-buttons-grid">
+            <button type="button" id="modalBtnAddTaskOnce" class="edit-btn">Only Today</button>
+            <button type="button" id="modalBtnAddTaskWeek" class="edit-btn">This Week</button>
+            <button type="button" id="modalBtnAddTaskEveryday" class="edit-btn">Everyday</button>
+        </div>
+        <button type="button" id="modalBtnCancelAddTask" class="remove-btn btn-cancel-full">Cancel</button>
+    </div>
+</dialog>
+
+<script src="assets/js/index.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,1078 @@
+/* ==========================================================================
+   1. VARIABLES & RESET
+   ========================================================================== */
+:root {
+    /* Typography */
+    --font-primary: 'Nunito', sans-serif;
+    --font-secondary: 'Mali', cursive;
+
+    /* Base Layout Colors */
+    --bg-main: #fff8e1;
+    --bg-blob: #e3d5eb;
+    --bg-surface: #fffaf0;
+
+    /* Text Colors */
+    --text-main: #4a4a4a;
+    --text-muted: #777777;
+
+    /* Interactive Accents */
+    --accent-primary: rgb(168 119 209 / 0.37);
+    --accent-purple: #8c7b9e;
+    --accent-checkbox: rgb(119 65 165 / 0.43);
+
+    /* Hover & Danger States */
+    --btn-danger-hover: rgb(151 114 191 / 0.37);
+    --icon-danger-hover: #67431f;
+
+    /* Widget Box Backgrounds */
+    --box-timeline: #ffc88a;
+    --box-todo: #e2dced;
+    --box-notes: #ffbba5;
+    --box-appointments: #f2e2ce;
+    --box-remember: #ffc88a;
+    --box-mood: #e2dced;
+    --box-habits: #a9d18e;
+    --box-quote: #fceea7;
+    --box-header: #544a45;
+}
+
+/* Base Reset */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    text-size-adjust: 100%;
+}
+
+body {
+    font-family: var(--font-primary);
+    line-height: 1.5;
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    position: relative;
+    min-height: 100vh;
+}
+
+/* Ensure media constraints */
+img, svg, picture {
+    display: block;
+    max-width: 100%;
+}
+
+/* Force form elements to inherit custom fonts */
+input, textarea, button, select {
+    font: inherit;
+}
+
+/* ==========================================================================
+   2. BACKGROUND DECORATIONS & MASCOTS
+   ========================================================================== */
+/* Decorative organic shapes behind the main content */
+body::before, body::after {
+    content: '';
+    position: fixed;
+    z-index: -1;
+    background-color: var(--bg-blob);
+}
+
+body::before {
+    top: -150px;
+    left: -150px;
+    width: 450px;
+    height: 450px;
+    border-radius: 43% 57% 70% 30% / 44% 45% 55% 56%;
+    transform: rotate(-15deg);
+}
+
+body::after {
+    bottom: -200px;
+    right: -150px;
+    width: 550px;
+    height: 550px;
+    border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+    transform: rotate(25deg);
+}
+
+/* Mascot Illustrations */
+.decoration {
+    position: absolute;
+    z-index: 20;
+    transition: transform 0.3s ease;
+}
+
+.custom-pet {
+    filter: drop-shadow(0 15px 25px rgba(0, 0, 0, 0.15));
+}
+
+.pet-top-left {
+    width: 220px;
+    top: -10px;
+    left: -500px;
+}
+
+.pet-top-right {
+    width: 250px;
+    top: 45px;
+    right: -510px;
+    pointer-events: none;
+}
+
+.pet-bottom-left {
+    width: 220px;
+    bottom: -20px;
+    left: -120px;
+}
+
+.custom-pet:hover {
+    transform: scale(1.05);
+}
+
+/* ==========================================================================
+   3. TYPOGRAPHY & HEADERS
+   ========================================================================== */
+.main-header {
+    width: 100%;
+    background-color: transparent;
+    padding: 50px 0 20px 0;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+/* Responsive main title using clamp */
+h1.main-title {
+    font-family: var(--font-secondary);
+    font-size: clamp(3.5rem, 8vw, 6rem);
+    font-weight: 700;
+    color: var(--text-main);
+    display: inline-block;
+    margin: 0;
+    text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.25);
+}
+
+/* Inner box headers */
+.planner-box h2, .floating-widget h2 {
+    font-family: var(--font-primary);
+    font-weight: 800;
+    font-size: 1.35rem;
+    color: var(--bg-surface);
+    background-color: var(--box-header);
+    letter-spacing: 1px;
+    text-transform: capitalize;
+    border-radius: 40px;
+    width: fit-content;
+    min-width: 230px;
+    margin: -48px auto 20px auto;
+    padding: 10px 40px;
+    text-align: center;
+    box-shadow: 0 6px 12px rgba(84, 74, 69, 0.25);
+    position: relative;
+    z-index: 10;
+}
+
+.quote-box h2 {
+    margin-top: 0;
+    padding: 8px 35px;
+}
+
+h3.list-title {
+    font-family: var(--font-secondary);
+    font-size: 1.3rem;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+    margin-top: 15px;
+}
+
+/* ==========================================================================
+   4. MAIN LAYOUT & BOXES
+   ========================================================================== */
+.app-container {
+    max-width: 1150px;
+    margin: 0 auto;
+    padding: 0 20px;
+    position: relative;
+}
+
+.planner-layout {
+    display: flex;
+    gap: 30px;
+    margin-bottom: 30px;
+}
+
+.left-column {
+    flex: 1.2;
+}
+
+.right-column {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Generic Box Styling */
+.planner-box, .floating-widget {
+    border-radius: 25px;
+    padding: 25px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.04);
+    border: 2px solid rgba(0, 0, 0, 0.03);
+}
+
+/* Background Color Assignments */
+.todo-box {
+    background-color: var(--box-todo);
+}
+
+.notes-box {
+    background-color: var(--box-notes);
+}
+
+.appointments-box {
+    background-color: var(--box-appointments);
+}
+
+.remember-box {
+    background-color: var(--box-remember);
+}
+
+.mood-widget {
+    background-color: var(--box-mood);
+}
+
+.habit-widget {
+    background-color: var(--box-habits);
+}
+
+.quote-box {
+    background-color: var(--box-quote);
+    text-align: center;
+    margin-top: 65px !important;
+}
+
+/* Absolute positioned sidebars */
+.left-widget {
+    position: absolute;
+    top: 50px;
+    left: -350px;
+    width: 320px;
+    background-color: var(--box-timeline);
+    z-index: 5;
+}
+
+.left-widget h2 {
+    margin-top: -75px !important;
+}
+
+.right-widgets-container {
+    position: absolute;
+    top: 50px;
+    right: -380px;
+    width: 350px;
+    display: flex;
+    flex-direction: column;
+    gap: 55px !important;
+    z-index: 5;
+}
+
+/* ==========================================================================
+   5. INPUTS, FORMS & BUTTONS
+   ========================================================================== */
+input[type="text"], input[type="time"], textarea {
+    width: 100%;
+    border: none;
+    border-radius: 15px;
+    padding: 15px;
+    font-family: var(--font-secondary);
+    font-size: 1.2rem;
+    font-weight: 600;
+    background-color: rgba(255, 255, 255, 0.6);
+    outline: none;
+    transition: background-color 0.3s;
+}
+
+input[type="text"]:focus, input[type="time"]:focus, textarea:focus {
+    background-color: rgba(255, 255, 255, 1);
+}
+
+textarea {
+    resize: vertical;
+    min-height: 85px;
+}
+
+.input-group {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+/* Primary Actions */
+button#addTaskButton {
+    background-color: rgba(255, 255, 255, 0.65);
+    color: var(--text-main);
+    border-radius: 15px;
+    padding: 0 20px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.2s, background-color 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.03);
+}
+
+button#addTaskButton:hover {
+    background-color: rgba(255, 255, 255, 1);
+    transform: scale(1.05);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+}
+
+/* Secondary Actions */
+.remove-btn, .edit-btn {
+    background-color: rgba(255, 255, 255, 0.45);
+    color: var(--text-main);
+    border-radius: 12px;
+    padding: 6px 14px;
+    font-size: 0.9rem;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.remove-btn:hover {
+    background-color: var(--btn-danger-hover);
+    color: white;
+}
+
+.edit-btn:hover {
+    background-color: rgba(255, 255, 255, 0.95);
+    color: #333;
+}
+
+/* Inline Editable Fields */
+.edit-input {
+    flex: 1;
+    border: 2px dashed var(--accent-primary) !important;
+    border-radius: 8px;
+    padding: 4px 10px;
+    font-family: var(--font-secondary);
+    font-size: 1.15rem;
+    background-color: rgba(255, 255, 255, 0.7) !important;
+    min-width: 80px;
+    color: var(--text-main);
+}
+
+select.edit-input, select.app-time-input {
+    cursor: pointer;
+    background-color: rgba(255, 255, 255, 0.8) !important;
+}
+
+/* Disabled State Handling */
+button:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+    transform: none !important;
+    box-shadow: none !important;
+}
+
+button:disabled:hover {
+    transform: none !important;
+    box-shadow: none !important;
+}
+
+/* ==========================================================================
+   6. COMPONENTS (Tasks, Timeline, Appointments, Moods)
+   ========================================================================== */
+/* Custom Scrollbars for lists */
+ul#pendingTaskList, ul#completedTaskList, .appointment-list {
+    list-style: none;
+    max-height: 230px;
+    overflow-y: auto;
+    padding-right: 5px;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(84, 74, 69, 0.45) rgba(255, 255, 255, 0.4);
+}
+
+ul#pendingTaskList::-webkit-scrollbar, ul#completedTaskList::-webkit-scrollbar, .appointment-list::-webkit-scrollbar {
+    width: 6px;
+}
+
+ul#pendingTaskList::-webkit-scrollbar-track, ul#completedTaskList::-webkit-scrollbar-track, .appointment-list::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.4);
+    border-radius: 10px;
+}
+
+ul#pendingTaskList::-webkit-scrollbar-thumb, ul#completedTaskList::-webkit-scrollbar-thumb, .appointment-list::-webkit-scrollbar-thumb {
+    background-color: rgba(84, 74, 69, 0.45);
+    border-radius: 10px;
+}
+
+/* Tasks & Habits Items */
+.task-item, .habit-item {
+    display: flex;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.5);
+    padding: 10px 15px;
+    border-radius: 15px;
+    margin-bottom: 10px;
+    gap: 15px;
+}
+
+.habit-item {
+    padding: 8px 12px;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+.task-checkbox {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+    accent-color: var(--accent-checkbox);
+}
+
+.habit-widget .task-checkbox {
+    accent-color: #7aab5b;
+}
+
+/* Word breaking strategy for long text */
+.task-text, .habit-text, .appointment-text {
+    flex: 1;
+    font-size: 1.25rem;
+    font-weight: 700;
+    cursor: pointer;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    word-break: normal;
+}
+
+.completed .task-text {
+    opacity: 0.4;
+    color: #888;
+}
+
+hr.task-divider {
+    border: 0;
+    border-top: 2px dashed var(--accent-primary);
+    margin: 20px 0;
+    opacity: 0.6;
+}
+
+.task-count-text {
+    margin-top: 15px;
+    font-weight: 700;
+    font-size: 1.2rem;
+    color: #666;
+}
+
+.spinner {
+    font-style: italic;
+    color: #777;
+    margin-bottom: 10px;
+}
+
+/* Small inline remove icons */
+.habit-list {
+    list-style: none;
+}
+
+.habit-remove, .appointment-remove {
+    background: none;
+    border: none;
+    font-size: 0.85rem;
+    color: #aaa;
+    cursor: pointer;
+    padding: 2px;
+    transition: color 0.2s, transform 0.2s;
+}
+
+.habit-remove:hover, .appointment-remove:hover {
+    color: var(--icon-danger-hover);
+}
+
+.appointment-remove:hover {
+    transform: scale(1.1);
+}
+
+/* Timeline Navigation */
+.timeline-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.nav-arrow {
+    background: none;
+    border: none;
+    font-size: 1.6rem;
+    font-weight: bold;
+    color: var(--accent-purple);
+    cursor: pointer;
+    padding: 0 5px;
+    transition: transform 0.2s, color 0.2s;
+    font-family: var(--font-secondary);
+}
+
+.nav-arrow:hover {
+    transform: scale(1.2);
+    color: var(--text-main);
+}
+
+.back-today-btn {
+    display: block;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.6);
+    border: 2px dashed var(--accent-purple);
+    color: var(--text-main);
+    font-family: var(--font-secondary);
+    font-weight: 700;
+    padding: 6px;
+    border-radius: 12px;
+    cursor: pointer;
+    margin-bottom: 15px;
+    transition: all 0.2s;
+    font-size: 0.9rem;
+}
+
+.back-today-btn:hover {
+    background: var(--accent-purple);
+    color: #fff;
+}
+
+/* Timeline List Items */
+.timeline-list {
+    list-style: none;
+    margin-top: 15px;
+}
+
+.timeline-item {
+    padding: 12px 15px;
+    margin-bottom: 8px;
+    border-radius: 15px;
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: #555;
+    cursor: pointer;
+    transition: all 0.2s;
+    background: rgba(255, 255, 255, 0.4);
+}
+
+.timeline-item:hover {
+    background: rgba(255, 255, 255, 0.7);
+    transform: translateX(5px);
+}
+
+.timeline-item.active {
+    background: #fff;
+    color: #191a1c;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    transform: translateX(5px);
+}
+
+.timeline-date {
+    display: block;
+    font-size: 1.2rem;
+    font-weight: 500;
+    opacity: 0.8;
+}
+
+.timeline-item.today {
+    color: #ee8d4f;
+}
+
+.timeline-item.today .timeline-date {
+    color: #ee8d4f;
+    font-weight: 900;
+    font-size: 1.3rem;
+}
+
+.timeline-item.today.active {
+    color: #ee8d4f;
+    background: #fff;
+}
+
+/* Appointments List */
+.appointment-list {
+    max-height: 200px;
+}
+
+.appointment-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px dashed rgba(0, 0, 0, 0.2);
+}
+
+.appointment-item:last-child {
+    border-bottom: none;
+}
+
+.appointment-time {
+    font-weight: 700;
+    color: var(--text-main);
+    background: rgba(255, 255, 255, 0.6);
+    padding: 4px 10px;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-family: var(--font-secondary);
+}
+
+.appointment-input-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+    background: rgba(255, 255, 255, 0.6);
+    border-radius: 15px;
+    padding: 8px;
+    align-items: center;
+}
+
+input[type="time"].app-time-input {
+    width: auto;
+    flex: 0 0 auto;
+    border: none;
+    background: #fff;
+    border-radius: 10px;
+    padding: 6px 10px;
+    font-family: var(--font-secondary);
+    color: var(--text-main);
+    font-weight: 700;
+    cursor: pointer;
+    outline: none;
+}
+
+input[type="text"].app-text-input {
+    width: 100%;
+    flex: 1 1 auto;
+    border: none;
+    background: transparent;
+    padding: 6px 10px;
+    font-family: var(--font-secondary);
+    color: var(--text-main);
+    font-weight: 600;
+    outline: none;
+}
+
+input[type="text"].app-text-input:focus {
+    background: transparent;
+}
+
+/* Moods & Emoji Interactions */
+.mood-emojis {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 15px;
+    margin-bottom: 15px;
+}
+
+.mood-wrapper {
+    position: relative;
+    display: inline-block;
+    cursor: grab;
+}
+
+.mood-wrapper:active {
+    cursor: grabbing;
+}
+
+.mood-wrapper.dragging {
+    opacity: 0.5;
+}
+
+.mood-btn {
+    font-size: 1.8rem;
+    cursor: pointer;
+    opacity: 0.4;
+    transition: all 0.2s ease-in-out;
+    padding: 5px;
+}
+
+.mood-btn:hover {
+    transform: scale(1.2);
+    opacity: 0.8;
+}
+
+.mood-btn.selected {
+    opacity: 1;
+    transform: scale(1.2);
+    background-color: rgba(255, 255, 255, 0.7);
+    border-radius: 50%;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.delete-emoji-btn {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background: rgb(137 84 188 / 0.42);
+    color: #fff;
+    border: none;
+    border-radius: 50%;
+    width: 18px;
+    height: 18px;
+    font-size: 10px;
+    cursor: pointer;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+}
+
+.mood-wrapper:hover .delete-emoji-btn {
+    display: flex;
+}
+
+.add-emoji-btn {
+    background: none;
+    border: 2px dashed var(--accent-primary);
+    color: #888;
+    border-radius: 12px;
+    padding: 5px 10px;
+    font-family: var(--font-secondary);
+    font-weight: 700;
+    cursor: pointer;
+    width: 100%;
+    margin-bottom: 10px;
+    transition: background 0.2s;
+}
+
+.add-emoji-btn:hover {
+    background: rgba(255, 255, 255, 0.5);
+    color: #555;
+}
+
+/* Quotes Layout */
+.quote-content {
+    text-align: center;
+}
+
+/* ==========================================================================
+   7. MODALS, NOTIFICATIONS & FOOTER
+   ========================================================================== */
+/* Floating Toast Notifications */
+.notification {
+    position: absolute;
+    background-color: var(--bg-surface);
+    color: var(--text-main);
+    padding: 12px 24px;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    font-family: var(--font-secondary);
+    font-weight: 700;
+    font-size: 1.25rem;
+    z-index: 1000;
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s ease;
+    border: 2px solid rgba(0, 0, 0, 0.05);
+    pointer-events: none;
+}
+
+.notification.show {
+    visibility: visible;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* The small triangle pointing down */
+.notification::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 20px;
+    border-width: 8px 8px 0;
+    border-style: solid;
+    border-color: var(--bg-surface) transparent transparent transparent;
+}
+
+/* Modals & Dialogs */
+dialog.custom-modal {
+    border: none;
+    background: transparent;
+}
+
+dialog.custom-modal.show {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.35);
+    backdrop-filter: blur(2px);
+    z-index: 2000;
+}
+
+.modal-content {
+    background: var(--bg-surface);
+    padding: 25px;
+    border-radius: 25px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.15);
+    font-family: var(--font-secondary);
+    text-align: center;
+    max-width: 450px;
+    width: 90%;
+    border: 3px solid var(--box-header);
+}
+
+.modal-content h3 {
+    font-size: 1.6rem;
+    margin-bottom: 10px;
+    color: var(--text-main);
+}
+
+.modal-content p {
+    font-size: 1.25rem;
+    margin-bottom: 20px;
+    color: var(--text-muted);
+    font-weight: 600;
+}
+
+.modal-buttons, .modal-buttons-grid {
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+/* Enlarge action buttons specifically inside modals to prevent breaking list buttons */
+.modal-buttons .edit-btn,
+.modal-buttons-grid .edit-btn,
+.modal-buttons .remove-btn,
+.modal-buttons-grid .remove-btn {
+    font-size: 1.15rem;
+    padding: 10px 18px;
+    white-space: nowrap;
+}
+
+/* Enlarge the cancel buttons */
+.btn-cancel-alt, .btn-cancel-full {
+    width: 100%;
+    background-color: rgba(84, 74, 69, 0.15) !important;
+    color: var(--text-main) !important;
+    border: none;
+    border-radius: 12px;
+    padding: 12px;
+    font-family: var(--font-secondary);
+    font-size: 1.25rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.btn-cancel-alt:hover, .btn-cancel-full:hover {
+    background-color: rgba(84, 74, 69, 0.3) !important;
+}
+
+/* Footer Styling */
+.main-footer {
+    width: 100%;
+    background-color: transparent;
+    padding: 20px 0 40px 0;
+    text-align: center;
+    margin-top: 50px;
+    font-weight: 700;
+    color: var(--text-main);
+    font-size: 1.2rem;
+    text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.25);
+}
+
+/* ==========================================================================
+   8. UTILITY CLASSES & DOM STATES
+   ========================================================================== */
+/* Visibility & Loading Toggles */
+.is-hidden, .hidden-initially {
+    display: none !important;
+}
+
+/* Textarea auto-save visual feedback */
+textarea.is-dirty {
+    background-color: #ffffff !important;
+}
+
+textarea.is-saved {
+    background-color: rgba(255, 255, 255, 0.6) !important;
+}
+
+/* JS Driven typography adjustments */
+.week-title--current {
+    white-space: nowrap;
+    font-size: 1.35rem;
+}
+
+.week-title--near {
+    white-space: nowrap;
+    font-size: 1.3rem;
+}
+
+.week-title--range {
+    white-space: nowrap;
+    font-size: 1.1rem;
+}
+
+.week-title-clear {
+    margin-bottom: 0;
+}
+
+.habit-edit-btn {
+    padding: 2px 8px;
+    font-size: 0.8rem;
+    border-radius: 8px;
+}
+
+/* Spacing helpers */
+.emoji-container-spaced {
+    margin-top: 10px;
+}
+
+.emoji-input-field {
+    padding: 8px;
+    width: 100%;
+    text-align: center;
+}
+
+.habit-input-group {
+    margin-bottom: 0;
+    margin-top: 15px;
+}
+
+.habit-input-field {
+    padding: 8px;
+}
+
+.quote-text-main {
+    font-size: 1.3rem;
+    font-style: italic;
+    color: var(--text-main);
+    margin-bottom: 10px;
+}
+
+.quote-author-sub {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #666;
+}
+
+/* ==========================================================================
+   9. ACCESSIBILITY & MOBILE RESPONSIVENESS
+   ========================================================================== */
+/* Keyboard Navigation Highlight */
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+[tabindex]:focus-visible {
+    outline: 3px solid var(--accent-purple);
+    outline-offset: 3px;
+}
+
+/* 1550px: Break absolute positioned sidebars into relative flow */
+@media (max-width: 1550px) {
+    .pet-top-left {
+        top: -40px;
+        left: -10px;
+    }
+
+    .pet-top-right {
+        top: -40px;
+        right: -10px;
+    }
+
+    .pet-bottom-left {
+        bottom: -10px;
+        left: -10px;
+    }
+
+    .left-widget, .right-widgets-container {
+        position: relative !important;
+        top: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        width: 100% !important;
+        margin-bottom: 30px !important;
+    }
+}
+
+/* 1250px: Stack columns vertically & hide decorative elements */
+@media (max-width: 1250px) {
+    .planner-layout {
+        flex-direction: column !important;
+        gap: 30px !important;
+    }
+
+    .right-widgets-container {
+        right: 0 !important;
+    }
+
+    .left-column, .right-column {
+        width: 100% !important;
+        flex: none !important;
+    }
+
+    .planner-box, .floating-widget {
+        padding: 20px 15px !important;
+    }
+
+    .decoration, .custom-pet {
+        display: none !important;
+    }
+
+    .planner-box h2, .floating-widget h2, .left-widget h2, .quote-box h2 {
+        margin-top: -38px !important;
+        font-size: 1.2rem !important;
+        min-width: 200px !important;
+    }
+}
+
+/* 600px: Stack form inputs for mobile tap targets */
+@media (max-width: 600px) {
+    .input-group,
+    .appointment-input-row {
+        flex-direction: column;
+    }
+
+    button#addTaskButton {
+        width: 100%;
+    }
+
+    input[type="time"].app-time-input {
+        width: 100%;
+    }
+
+    .modal-buttons, .modal-buttons-grid {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .modal-buttons .edit-btn,
+    .modal-buttons-grid .edit-btn,
+    .modal-buttons .remove-btn,
+    .modal-buttons-grid .remove-btn {
+        width: 100%;
+    }
+}
+
+/* Respect OS preferences for reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .custom-pet:hover, .timeline-item:hover, .timeline-item.active, .mood-btn:hover, .mood-btn.selected, button#addTaskButton:hover, .appointment-remove:hover {
+        transform: none !important;
+    }
+}
